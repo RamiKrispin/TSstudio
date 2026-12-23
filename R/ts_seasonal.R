@@ -508,6 +508,7 @@ ts_heatmap <- function(ts.obj, last = NULL, wday = TRUE, color = "Blues", title 
   df <- df1 <- df2 <- freq <- obj.name <- NULL
   diff_mean <- col_class <- date_col <-  numeric_col <- NULL
   main <- minor <- wday1 <- week <- y <- NULL
+  main_unit <- "Year"
   obj.name <- base::deparse(base::substitute(ts.obj))
   
   
@@ -569,6 +570,7 @@ ts_heatmap <- function(ts.obj, last = NULL, wday = TRUE, color = "Blues", title 
         time_unit <- "Day of the year" 
       } else if(freq == 7){
         time_unit <- "Day of the week"
+        main_unit <- "Week"
       } else if(freq == 52){
         time_unit <- "Week"
       } else if(freq == 12){
@@ -838,7 +840,7 @@ ts_heatmap <- function(ts.obj, last = NULL, wday = TRUE, color = "Blues", title 
     for(c in 1:base::ncol(z_text)){
       for(r in 1:base::nrow(z_text)){
         z_text[r, c] <- base::paste('Value: ', z[r,c],
-                                    '<br> Year : ', base::colnames(z)[c],
+                                    '<br>', main_unit, ': ', base::colnames(z)[c],
                                     '<br>' ,time_unit, ' :', r, sep = " ")
       }
     }
@@ -859,7 +861,7 @@ ts_heatmap <- function(ts.obj, last = NULL, wday = TRUE, color = "Blues", title 
                          ygap = ygap
     ) %>% plotly::layout(
       title = title,
-      xaxis = list(title = "Year"),
+      xaxis = list(title = main_unit),
       yaxis = list(title = time_unit)
     )
   }
